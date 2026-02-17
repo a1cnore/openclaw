@@ -1,0 +1,26 @@
+{
+  "name": "@openclaw/threema",
+  "version": "2026.2.16",
+  "private": true,
+  "description": "OpenClaw Threema channel plugin",
+  "type": "module",
+  "dependencies": {
+    "@noble/ciphers": "^2.1.1",
+    "@noble/curves": "^2.0.1",
+    "@noble/hashes": "^2.0.1",
+    "long": "^5.3.2",
+    "protobufjs": "^7.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/ws": "^8.18.1",
+    "openclaw": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

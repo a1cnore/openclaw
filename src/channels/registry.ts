@@ -12,6 +12,7 @@ export const CHAT_CHANNEL_ORDER = [
   "googlechat",
   "slack",
   "signal",
+  "threema",
   "imessage",
 ] as const;
 
@@ -98,6 +99,16 @@ const CHAT_CHANNEL_META: Record<ChatChannelId, ChannelMeta> = {
     docsLabel: "signal",
     blurb: 'signal-cli linked device; more setup (David Reagans: "Hop on Discord.").',
     systemImage: "antenna.radiowaves.left.and.right",
+  },
+  threema: {
+    id: "threema",
+    label: "Threema",
+    selectionLabel: "Threema (Desktop Emulation)",
+    detailLabel: "Threema MD",
+    docsPath: "/channels/threema",
+    docsLabel: "threema",
+    blurb: "linked-device protocol with strong end-to-end encryption.",
+    systemImage: "lock.bubble",
   },
   imessage: {
     id: "imessage",

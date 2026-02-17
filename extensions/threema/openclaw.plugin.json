@@ -1,0 +1,9 @@
+{
+  "id": "threema",
+  "channels": ["threema"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

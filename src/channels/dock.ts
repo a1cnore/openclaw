@@ -440,6 +440,50 @@ const DOCKS: Record<ChatChannelId, ChannelDock> = {
         buildDirectOrGroupThreadToolContext({ context, hasRepliedRef }),
     },
   },
+  threema: {
+    id: "threema",
+    capabilities: {
+      chatTypes: ["direct", "group"],
+      media: true,
+      blockStreaming: true,
+    },
+    outbound: { textChunkLimit: 4000 },
+    config: {
+      resolveAllowFrom: ({ cfg, accountId }) => {
+        const channel = cfg.channels?.threema as
+          | {
+              accounts?: Record<string, { allowFrom?: Array<string | number> }>;
+              allowFrom?: Array<string | number>;
+            }
+          | undefined;
+        const normalized = normalizeAccountId(accountId);
+        const account =
+          channel?.accounts?.[normalized] ??
+          channel?.accounts?.[
+            Object.keys(channel?.accounts ?? {}).find(
+              (key) => key.toLowerCase() === normalized.toLowerCase(),
+            ) ?? ""
+          ];
+        return (account?.allowFrom ?? channel?.allowFrom ?? []).map((entry) => String(entry));
+      },
+      formatAllowFrom: ({ allowFrom }) =>
+        allowFrom
+          .map((entry) => String(entry).trim())
+          .filter(Boolean)
+          .map((entry) =>
+            entry === "*"
+              ? "*"
+              : entry
+                  .replace(/^threema:/i, "")
+                  .replace(/^user:/i, "")
+                  .toUpperCase(),
+          ),
+    },
+    threading: {
+      buildToolContext: ({ context, hasRepliedRef }) =>
+        buildDirectOrGroupThreadToolContext({ context, hasRepliedRef }),
+    },
+  },
   imessage: {
     id: "imessage",
     capabilities: {

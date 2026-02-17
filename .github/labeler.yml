@@ -67,6 +67,11 @@
           - "src/signal/**"
           - "extensions/signal/**"
           - "docs/channels/signal.md"
+"channel: threema":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "extensions/threema/**"
+          - "docs/channels/threema.md"
 "channel: slack":
   - changed-files:
       - any-glob-to-any-file:
